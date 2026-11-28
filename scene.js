@@ -10,30 +10,30 @@ const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness
 const ground=mat('#e2ddcb'),ivory=mat('#f6f3ec'),wood=mat('#b6a48b'),chairMat=mat('#ece3d3'),plant=mat('#b7b9a2'),path=mat('#d1b79d'),selectedMat=mat('#887257');
 function cube(w,h,d,x,y,z,material,parent=scene){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
 // A flat, feathered ground plane replaces the raised slab and enclosing walls.
-const groundGeometry=new THREE.PlaneGeometry(25,21,1,1);groundGeometry.rotateX(-Math.PI/2);
+const groundGeometry=new THREE.PlaneGeometry(28,21,1,1);groundGeometry.rotateX(-Math.PI/2);
 const softGround=ground.clone();softGround.transparent=true;softGround.depthWrite=false;
 softGround.onBeforeCompile=shader=>{
  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vGardenPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGardenPosition=position;');
  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGardenPosition;').replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
- float edgeX=1.0-smoothstep(9.5,12.45,abs(vGardenPosition.x));
+ float edgeX=1.0-smoothstep(11.0,13.95,abs(vGardenPosition.x));
  float edgeZ=1.0-smoothstep(7.6,10.45,abs(vGardenPosition.z));
  diffuseColor.a*=edgeX*edgeZ;`);
 };
-const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(8.6,-.012,5.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
+const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(7.2,-.012,5.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
 // Arrival passage behind the hedge, through the iron doors and around its end.
-for(const [x,z,w,d]of [[4.35,-2.2,4.3,1],[6,-.5,1,4.4],[5.4,1.2,2.2,1]])cube(w,.024,d,x,.006,z,path);
+for(const [x,z,w,d]of [[-2.8,4.5,1,7],[-.9,7.5,4.8,1]])cube(w,.024,d,x,.006,z,path);
 const hedgeMaterial=mat('#9fa88a');const hedge=GardenLayout.hedge;
 cube(hedge.w,1.3,hedge.d,hedge.x,.65,hedge.z,hedgeMaterial);
 const hedgeLeaf=new THREE.SphereGeometry(1,7,5);
-for(let i=0;i<15;i++){const foliage=new THREE.Mesh(hedgeLeaf,hedgeMaterial);foliage.scale.set(.28,.16,.52);foliage.position.set(hedge.x-hedge.w/2+.15+i*(hedge.w-.3)/14,1.32,hedge.z);foliage.castShadow=true;scene.add(foliage)}
-const iron=mat('#77766e',.6),gate=new THREE.Group();gate.position.set(GardenLayout.entrance.x,0,GardenLayout.entrance.z);gate.rotation.y=Math.PI/2;scene.add(gate);
+for(let i=0;i<15;i++){const foliage=new THREE.Mesh(hedgeLeaf,hedgeMaterial);foliage.scale.set(.58,.16,.28);foliage.position.set(hedge.x,1.32,hedge.z-hedge.d/2+.15+i*(hedge.d-.3)/14);foliage.castShadow=true;scene.add(foliage)}
+const iron=mat('#77766e',.6),gate=new THREE.Group();gate.position.set(GardenLayout.entrance.x,0,GardenLayout.entrance.z);scene.add(gate);
 for(const side of [-1,1]){cube(.075,1.8,.075,0,.9,side*.94,iron,gate);const leaf=new THREE.Group();leaf.position.set(0,0,side*.9);leaf.rotation.y=side*1.05;gate.add(leaf);for(let i=0;i<6;i++)cube(.028,1.55,.028,0,.83,-side*(i*.15),iron,leaf);for(const y of [.12,.9,1.62])cube(.045,.045,.84,0,y,-side*.42,iron,leaf)}
 // Airy leaf clusters: restrained detail, irregular silhouettes, muted garden colors.
 const leafGeometry=new THREE.SphereGeometry(1,7,5);
 const leafMaterials=['#9fa68b','#b2b79e','#bdc1a9'].map(c=>mat(c));
 const stemMaterial=mat('#a2967e');
 let plantSeed=29;function rand(){plantSeed=(plantSeed*1664525+1013904223)>>>0;return plantSeed/4294967296}
-for(const [x,z,radius,height]of [[-.05,2.7,.42,.85],[-.2,6.6,.48,1.05],[.8,12.5,.55,.9],[4.1,12.55,.6,1.1],[7.7,12.55,.55,.85],[11.4,12.6,.65,1.05],[14.6,12.25,.45,.85],[15,4.2,.48,1.1]]){
+for(const [x,z,radius,height]of [[.8,12.5,.55,.9],[4.1,12.55,.6,1.1],[7.7,12.55,.55,.85],[11.4,12.6,.65,1.05],[14.6,12.25,.45,.85],[15,4.2,.48,1.1]]){
  const cluster=new THREE.Group();cluster.position.set(x,0,z);scene.add(cluster);
  for(let stem=0;stem<5;stem++){
   const angle=stem*2.399,spread=radius*(.2+rand()*.55),sx=Math.cos(angle)*spread,sz=Math.sin(angle)*spread,h=height*(.65+rand()*.35);
@@ -62,7 +62,7 @@ const seatPin=document.createElement('div');seatPin.className='seat-pin glass';s
 const seatRing=new THREE.Mesh(new THREE.RingGeometry(.27,.31,40),new THREE.MeshBasicMaterial({color:0x6e806c,transparent:true,opacity:.7,side:THREE.DoubleSide}));seatRing.rotation.x=-Math.PI/2;seatRing.visible=false;scene.add(seatRing);
 const routeGroup=new THREE.Group();scene.add(routeGroup);const routeMaterial=mat('#756048');let previousTable=null,previousSeat=null,previousRouteStart=null;
 function updateRoute(id){for(const child of [...routeGroup.children]){child.geometry.dispose();routeGroup.remove(child)}if(!id)return;const t=tables.find(t=>t.id===id);const points=GardenLayout.smoothRoute(id,selected?.seat);for(let i=1;i<points.length;i++){const a=new THREE.Vector3(points[i-1][0],.045,points[i-1][1]),b=new THREE.Vector3(points[i][0],.045,points[i][1]);const length=a.distanceTo(b);if(length<.001)continue;const tube=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,length,8),routeMaterial);tube.position.copy(a).add(b).multiplyScalar(.5);tube.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());tube.userData={start:a,end:b,length};routeGroup.add(tube)}}
-let overhead=false;const look=new THREE.Vector3(8.6,0,6),desiredLook=look.clone();camera.position.set(12,20,29);
+let overhead=false;const look=new THREE.Vector3(8.6,0,6),desiredLook=look.clone();camera.position.set(5,20,-18);
 let mapZoom=1,panX=0,panZ=0,lastMapAction=0,mapMoved=false;
 const pointers=new Map();let pinchDistance=0;
 function touchMap(){lastMapAction=performance.now();lastTouch=Date.now();mapMoved=true}
@@ -85,11 +85,11 @@ const keyboardTop=typing?$('#keyboard').getBoundingClientRect().top:innerHeight-
 const viewTop=110,viewHeight=Math.max(150,keyboardTop-viewTop-16);
 const availableWidth=Math.max(220,innerWidth-panelWidth-60);
 const renderHeight=innerHeight;
-desiredLook.set(8.5+panX+(t?(t.x-8.5)*.04:0),0,5.2+panZ);look.lerp(desiredLook,ease);
+desiredLook.set(6.8+panX+(t?(t.x-6.8)*.04:0),0,5.2+panZ);look.lerp(desiredLook,ease);
 // Fit the model to the usable area, including the keyboard's actual height.
-const fit=Math.max(21/(availableWidth/innerHeight),18/(viewHeight/innerHeight));
+const fit=Math.max(24/(availableWidth/innerHeight),18/(viewHeight/innerHeight));
 const distance=fit/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*.96;
-const direction=overhead?new THREE.Vector3(0,1,.012):new THREE.Vector3(.12,.72,.69).normalize();
+const direction=overhead?new THREE.Vector3(0,1,-.012):new THREE.Vector3(-.12,.72,-.69).normalize();
 const position=desiredLook.clone().addScaledVector(direction,distance/mapZoom);
 camera.position.lerp(position,ease);camera.lookAt(look);
 const centerX=availableWidth/2+16,centerY=viewTop+viewHeight/2;

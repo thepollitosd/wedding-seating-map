@@ -12,3 +12,5 @@ Current data supersedes the sample-data status above: 90 source-transcribed gues
 
 
 User-confirmed spellings supersede the review notes above: table 1 seat 12 Mani; table 5 seat 3 Stef, seat 8 Josea, seat 10 Maya; table 6 seat 1 Efrailin. No name review flags remain.
+
+Photo-grounded orientation correction: the overview now faces the same direction as IMG_7177/IMG_7180. Front row is table 2 on the left and table 1 on the right; table 3 is central; back row is joined 7–6 on the left, 5 in the middle, 4 on the right. The hedge runs along the right garden edge beside table 1, extending toward the middle row. Iron doors and the narrow approach are outside the hedge; guests walk along its outside and round the far end to enter the lawn. This supersedes the earlier transverse hedge above table 1 and the previous right-of-table-2 entrance. Plan seat coordinates and assignments are retained; camera orientation and entrance geometry have changed. Measurements remain approximate.
