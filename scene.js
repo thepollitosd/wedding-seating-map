@@ -79,7 +79,6 @@ const pointers=new Map();let pinchDistance=0;
 function touchMap(){lastMapAction=performance.now();lastTouch=Date.now();mapMoved=true}
 function resetMap(){mapZoom=1;panX=0;panZ=0;overhead=false;mapMoved=false;$('#view-top').setAttribute('aria-pressed','false');$('#view-3d').setAttribute('aria-pressed','true')}
 function zoomBy(factor){mapZoom=Math.max(1,Math.min(4,mapZoom*factor));touchMap()}
-$('#overview').onclick=resetMap;
 $('#zoom-in').onclick=()=>zoomBy(1.3);$('#zoom-out').onclick=()=>zoomBy(1/1.3);
 $('#view-top').onclick=()=>{overhead=true;touchMap();$('#view-top').setAttribute('aria-pressed','true');$('#view-3d').setAttribute('aria-pressed','false')};$('#view-3d').onclick=()=>{overhead=false;touchMap();$('#view-top').setAttribute('aria-pressed','false');$('#view-3d').setAttribute('aria-pressed','true')};
 const canvas=renderer.domElement;

@@ -20,3 +20,6 @@ header{inset:20px 24px auto;height:76px}.search{height:64px;width:min(540px,52vw
 
 
 #garden{touch-action:none;cursor:grab}#garden.dragging{cursor:grabbing}.zoom-controls{position:absolute;left:24px;top:118px;display:flex;flex-direction:column;padding:4px;border-radius:13px}.zoom-controls button{width:48px;height:48px;font-size:26px;background:transparent;border-radius:9px}.zoom-controls button:hover{background:#eae1d5}.assignment-label{position:absolute;transform:translate(-50%,-120%);font-size:12px;line-height:22px;height:24px;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fffdf4eb;border:1px solid #e4ddcf;border-radius:6px;padding:0 7px;color:#36302a;pointer-events:none}footer #overview{padding:0 16px;border-radius:13px;min-height:48px;font-size:15px}#map-help{font-size:12px;letter-spacing:0}.typing .zoom-controls{display:none}@media(max-width:1000px){.zoom-controls{left:16px;top:106px}footer #map-help{display:none}}
+
+/* Map annotations stay below every interface overlay. */
+#garden{z-index:0}#table-labels{z-index:1}header,.directory,footer,.view-controls,.zoom-controls,#countdown,#webgl-error{z-index:2}.keyboard{z-index:3}
