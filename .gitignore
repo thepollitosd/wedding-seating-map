@@ -1,0 +1,7 @@
+# Source scans and local review material stay on this computer.
+*.png
+!logo.png
+*.pdf
+_site/
+.DS_Store
+Thumbs.db
