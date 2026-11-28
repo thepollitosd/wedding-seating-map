@@ -20,8 +20,7 @@ softGround.onBeforeCompile=shader=>{
  diffuseColor.a*=edgeX*edgeZ;`);
 };
 const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(7.2,-.012,5.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
-// Arrival passage behind the hedge, through the iron doors and around its end.
-for(const [x,z,w,d]of [[-2.8,4.5,1,7],[-.9,7.5,4.8,1]])cube(w,.024,d,x,.006,z,path);
+// Arrival is marked without a fixed ground strip; selected routes guide around the hedge.
 const hedge=GardenLayout.hedge;
 // Airy leaf clusters: restrained detail, irregular silhouettes, muted garden colors.
 const leafGeometry=new THREE.SphereGeometry(1,7,5);
@@ -68,7 +67,7 @@ for(const t of tables){const group=new THREE.Group();scene.add(group);const top=
 const b=document.createElement('button');b.className='table-label';b.dataset.table=t.id;b.textContent=t.id;b.setAttribute('aria-label',`Ver mesa ${t.id}, ${seat} lugares`);b.onclick=()=>{const g=guests.find(g=>g.table===t.id);choose({...g,seat:null,name:`Mesa ${t.id} · ${seat} lugares`})};$('#table-labels').append(b)}
 scene.userData.chairCount=chairs.length;
 const marker=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.045,32),mat('#574c3f'));marker.position.set(GardenLayout.entrance.x,.05,GardenLayout.entrance.z);scene.add(marker);
-const entrance=document.createElement('span');entrance.className='entrance-label';entrance.textContent='Estás aquí';$('#table-labels').append(entrance);
+const entrance=document.createElement('span');entrance.className='entrance-label';entrance.textContent='Entrada';$('#table-labels').append(entrance);
 const seatHighlight=mat('#6e806c');
 const seatPin=document.createElement('div');seatPin.className='seat-pin glass';seatPin.hidden=true;$('#table-labels').append(seatPin);
 const seatRing=new THREE.Mesh(new THREE.RingGeometry(.27,.31,40),new THREE.MeshBasicMaterial({color:0x6e806c,transparent:true,opacity:.7,side:THREE.DoubleSide}));seatRing.rotation.x=-Math.PI/2;seatRing.visible=false;scene.add(seatRing);
