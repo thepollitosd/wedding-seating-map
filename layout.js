@@ -1,12 +1,12 @@
 /* Diagram units are approximate; these clearances describe the prototype model. */
 (function(root){
 const tables=[{id:1,x:2.7,z:2.8,w:2.7,d:1.35},{id:2,x:7,z:2.8,w:2.7,d:1.35},{id:3,x:5.4,z:6.4,w:5.3,d:1.35},{id:4,x:1.5,z:10.4,w:2.7,d:1.35},{id:5,x:7.5,z:10.4,w:5.3,d:1.35},{id:6,x:13.5,z:10.4,w:2.4,d:1.35},{id:7,x:15.9,z:10.4,w:2.4,d:1.35}];
-const sides={1:[4,4,2,2],2:[4,4,0,1],3:[8,8,2,1],4:[4,4,1,1],5:[8,8,2,2],6:[4,4,2,0],7:[4,4,0,2]},entrance={x:14,z:2.8},lawnEntry={x:10,z:2.8},hedge={x:11.55,z:3.3,w:1.2,d:4.6},arrivalPath=[[14,2.8],[14,0],[10,0],[10,2.8]];
+const sides={1:[4,4,2,2],2:[4,4,0,1],3:[8,8,2,1],4:[4,4,1,1],5:[8,8,2,2],6:[4,4,2,0],7:[4,4,0,2]},entrance={x:2.7,z:-2.2},lawnEntry={x:4.8,z:1.2},hedge={x:2.7,z:0,w:4.8,d:1},arrivalPath=[[2.7,-2.2],[6,-2.2],[6,1.2],[4.8,1.2]];
 const chairs=[];for(const t of tables){let seat=0;sides[t.id].forEach((n,side)=>{for(let i=0;i<n;i++){const a=(i+.5)/n-.5;const nx=[0,0,-1,1][side],nz=[-1,1,0,0][side];chairs.push({table:t.id,seat:++seat,x:t.x+(side<2?a*(t.w-.2):nx*(t.w/2+.34)),z:t.z+(side<2?nz*(t.d/2+.34):a*(t.d-.2)),angle:[Math.PI,0,-Math.PI/2,Math.PI/2][side],nx,nz})}})}
 const obstacles=[hedge,...tables.map(t=>({x:t.x,z:t.z,w:t.w,d:t.d})),...chairs.map(c=>({x:c.x,z:c.z,w:.37,d:.37}))];
 function blocked(x,z,padding=.26){return obstacles.some(o=>Math.abs(x-o.x)<o.w/2+padding&&Math.abs(z-o.z)<o.d/2+padding)}
 function route(table,seat){const t=tables.find(t=>t.id===table);if(!t)return[];const c=chairs.find(c=>c.table===table&&c.seat===seat);const target=c?{x:c.x+c.nx*.65,z:c.z+c.nz*.65}:{x:t.x,z:t.z-t.d/2-1.3};
- const step=.15,min=-1,maxX=19,maxZ=14,nx=Math.round((maxX-min)/step)+1,nz=Math.round((maxZ-min)/step)+1;
+ const step=.15,min=-3,maxX=19,maxZ=14,nx=Math.round((maxX-min)/step)+1,nz=Math.round((maxZ-min)/step)+1;
  const pos=(x,z)=>[min+x*step,min+z*step],index=(x,z)=>z*nx+x;
  function closest(p){const cx=Math.round((p.x-min)/step),cz=Math.round((p.z-min)/step);let best=null,d=Infinity;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=nx||z>=nz)continue;const [px,pz]=pos(x,z),dist=(px-p.x)**2+(pz-p.z)**2;if(dist<d&&!blocked(px,pz)){best=[x,z];d=dist}}return best}
  const start=closest(lawnEntry),goal=closest(target);if(!start||!goal)return[];

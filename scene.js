@@ -10,23 +10,23 @@ const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness
 const ground=mat('#e2ddcb'),ivory=mat('#f6f3ec'),wood=mat('#b6a48b'),chairMat=mat('#ece3d3'),plant=mat('#b7b9a2'),path=mat('#d1b79d'),selectedMat=mat('#887257');
 function cube(w,h,d,x,y,z,material,parent=scene){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
 // A flat, feathered ground plane replaces the raised slab and enclosing walls.
-const groundGeometry=new THREE.PlaneGeometry(25,18,1,1);groundGeometry.rotateX(-Math.PI/2);
+const groundGeometry=new THREE.PlaneGeometry(25,21,1,1);groundGeometry.rotateX(-Math.PI/2);
 const softGround=ground.clone();softGround.transparent=true;softGround.depthWrite=false;
 softGround.onBeforeCompile=shader=>{
  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vGardenPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGardenPosition=position;');
  shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vGardenPosition;').replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
  float edgeX=1.0-smoothstep(9.5,12.45,abs(vGardenPosition.x));
- float edgeZ=1.0-smoothstep(6.4,8.95,abs(vGardenPosition.z));
+ float edgeZ=1.0-smoothstep(7.6,10.45,abs(vGardenPosition.z));
  diffuseColor.a*=edgeX*edgeZ;`);
 };
-const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(8.6,-.012,6.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
+const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(8.6,-.012,5.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
 // Arrival passage behind the hedge, through the iron doors and around its end.
-for(const [x,z,w,d]of [[14,1.4,1,3.8],[12,0,4.8,1],[10,1.4,1,3.8]])cube(w,.024,d,x,.006,z,path);
+for(const [x,z,w,d]of [[4.35,-2.2,4.3,1],[6,-.5,1,4.4],[5.4,1.2,2.2,1]])cube(w,.024,d,x,.006,z,path);
 const hedgeMaterial=mat('#9fa88a');const hedge=GardenLayout.hedge;
 cube(hedge.w,1.3,hedge.d,hedge.x,.65,hedge.z,hedgeMaterial);
 const hedgeLeaf=new THREE.SphereGeometry(1,7,5);
-for(let i=0;i<15;i++){const foliage=new THREE.Mesh(hedgeLeaf,hedgeMaterial);foliage.scale.set(.63,.16,.28);foliage.position.set(hedge.x,1.32,hedge.z-hedge.d/2+.15+i*(hedge.d-.3)/14);foliage.castShadow=true;scene.add(foliage)}
-const iron=mat('#77766e',.6),gate=new THREE.Group();gate.position.set(GardenLayout.entrance.x,0,GardenLayout.entrance.z);scene.add(gate);
+for(let i=0;i<15;i++){const foliage=new THREE.Mesh(hedgeLeaf,hedgeMaterial);foliage.scale.set(.28,.16,.52);foliage.position.set(hedge.x-hedge.w/2+.15+i*(hedge.w-.3)/14,1.32,hedge.z);foliage.castShadow=true;scene.add(foliage)}
+const iron=mat('#77766e',.6),gate=new THREE.Group();gate.position.set(GardenLayout.entrance.x,0,GardenLayout.entrance.z);gate.rotation.y=Math.PI/2;scene.add(gate);
 for(const side of [-1,1]){cube(.075,1.8,.075,0,.9,side*.94,iron,gate);const leaf=new THREE.Group();leaf.position.set(0,0,side*.9);leaf.rotation.y=side*1.05;gate.add(leaf);for(let i=0;i<6;i++)cube(.028,1.55,.028,0,.83,-side*(i*.15),iron,leaf);for(const y of [.12,.9,1.62])cube(.045,.045,.84,0,y,-side*.42,iron,leaf)}
 // Airy leaf clusters: restrained detail, irregular silhouettes, muted garden colors.
 const leafGeometry=new THREE.SphereGeometry(1,7,5);
@@ -85,9 +85,9 @@ const keyboardTop=typing?$('#keyboard').getBoundingClientRect().top:innerHeight-
 const viewTop=110,viewHeight=Math.max(150,keyboardTop-viewTop-16);
 const availableWidth=Math.max(220,innerWidth-panelWidth-60);
 const renderHeight=innerHeight;
-desiredLook.set(8.5+panX+(t?(t.x-8.5)*.04:0),0,6+panZ);look.lerp(desiredLook,ease);
+desiredLook.set(8.5+panX+(t?(t.x-8.5)*.04:0),0,5.2+panZ);look.lerp(desiredLook,ease);
 // Fit the model to the usable area, including the keyboard's actual height.
-const fit=Math.max(21/(availableWidth/innerHeight),15/(viewHeight/innerHeight));
+const fit=Math.max(21/(availableWidth/innerHeight),18/(viewHeight/innerHeight));
 const distance=fit/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*.96;
 const direction=overhead?new THREE.Vector3(0,1,.012):new THREE.Vector3(.12,.72,.69).normalize();
 const position=desiredLook.clone().addScaledVector(direction,distance/mapZoom);
