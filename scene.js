@@ -20,7 +20,14 @@ softGround.onBeforeCompile=shader=>{
  diffuseColor.a*=edgeX*edgeZ;`);
 };
 const groundMesh=new THREE.Mesh(groundGeometry,softGround);groundMesh.position.set(8.6,-.012,6.1);groundMesh.receiveShadow=true;scene.add(groundMesh);
-cube(2.5,.025,1.15,12,.018,2.8,path);
+// Arrival passage behind the hedge, through the iron doors and around its end.
+for(const [x,z,w,d]of [[14,1.4,1,3.8],[12,0,4.8,1],[10,1.4,1,3.8]])cube(w,.024,d,x,.006,z,path);
+const hedgeMaterial=mat('#9fa88a');const hedge=GardenLayout.hedge;
+cube(hedge.w,1.3,hedge.d,hedge.x,.65,hedge.z,hedgeMaterial);
+const hedgeLeaf=new THREE.SphereGeometry(1,7,5);
+for(let i=0;i<15;i++){const foliage=new THREE.Mesh(hedgeLeaf,hedgeMaterial);foliage.scale.set(.63,.16,.28);foliage.position.set(hedge.x,1.32,hedge.z-hedge.d/2+.15+i*(hedge.d-.3)/14);foliage.castShadow=true;scene.add(foliage)}
+const iron=mat('#77766e',.6),gate=new THREE.Group();gate.position.set(GardenLayout.entrance.x,0,GardenLayout.entrance.z);scene.add(gate);
+for(const side of [-1,1]){cube(.075,1.8,.075,0,.9,side*.94,iron,gate);const leaf=new THREE.Group();leaf.position.set(0,0,side*.9);leaf.rotation.y=side*1.05;gate.add(leaf);for(let i=0;i<6;i++)cube(.028,1.55,.028,0,.83,-side*(i*.15),iron,leaf);for(const y of [.12,.9,1.62])cube(.045,.045,.84,0,y,-side*.42,iron,leaf)}
 // Airy leaf clusters: restrained detail, irregular silhouettes, muted garden colors.
 const leafGeometry=new THREE.SphereGeometry(1,7,5);
 const leafMaterials=['#9fa68b','#b2b79e','#bdc1a9'].map(c=>mat(c));

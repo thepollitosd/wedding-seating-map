@@ -4,7 +4,7 @@
 const plan={
 1:{top:['Pina','Polo','Nacho','Maye'],bottom:['Ricardo','Pichu','Gaby','Alfredo'],left:['Humberto','Cris'],right:['Queque','Mani']},
 2:{top:['Manu','Marco','Joaquín','Eduardo'],bottom:['Caridad','Julio','Patita','Paty'],left:[],right:['Eugenia']},
-3:{top:['Andrés','Paul','Rodrigo','Pablo','Raquel','José','Choco','Mima'],bottom:['Diego','Lula','Sofi','Raquel','Rafa','Alessa','María','Jaime'],left:['Fer','Pollo'],right:['Daniele']},
+3:{top:['Andrés','Paul','Rodrigo','Pablo','Raquel','José','Choco','Mima'],bottom:['Diego','Julia','Sofi','Raquel','Rafa','Alessa','María','Jaime'],left:['Fer','Pollo'],right:['Daniele']},
 4:{top:['Braulio','Alonso','July','Mari'],bottom:['Ximena','Rodrigo','Gaby','Pancho'],left:['Sara'],right:['Paco']},
 5:{top:['Benito','Sergio','Stef','Jessi','Kevin','Romina','Klau','Josea'],bottom:['Natalia','Maya','Gladys','Cocó','Alex','Heriberto','Alejandra','Bernardo'],left:['Jacinto','Ingrid'],right:['Etienne','Lila']},
 6:{top:['Efrailin','Cynthia','Ana','Rene'],bottom:['Paola','Víctor','Dani','Victoria'],left:['Jorge','Héctor'],right:[]},

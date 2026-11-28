@@ -18,3 +18,5 @@ Seating data update: seating.js now replaces all fictional guests with 90 record
 
 
 User-confirmed spellings supersede the review notes above: table 1 seat 12 Mani; table 5 seat 3 Stef, seat 8 Josea, seat 10 Maya; table 6 seat 1 Efrailin. No name review flags remain.
+
+Arrival update: the iron doors are behind the hedge on the right-hand side. An arrival passage wraps around the hedge end to the lawn; the hedge is included in route collision checks. Geometry is based on the supplied November 28 photos and is approximate. Julia replaces Lula at table 3, seat 10. All 90 seat routes pass furniture and hedge clearance checks.
