@@ -62,7 +62,7 @@ const hillGeo=new THREE.PlaneGeometry(2.3,1.8,12,10);hillGeo.rotateX(-Math.PI/2)
 const tableMeshes=new Map(),chairs=[];
 // Order: photo-plan top edge, bottom edge, left end, right end.
 const chairLayout={1:[4,4,2,2],2:[4,4,0,1],3:[8,8,2,1],4:[4,4,1,1],5:[8,8,2,2],6:[4,4,2,0],7:[4,4,0,2]};
-function makeChair(x,z,angle,table,seat){const group=new THREE.Group();group.position.set(x,0,z);group.rotation.y=angle;scene.add(group);cube(.37,.07,.36,0,.43,0,chairMat,group);cube(.37,.37,.055,0,.66,.16,chairMat,group);for(const lx of [-.135,.135])for(const lz of [-.12,.12])cube(.035,.41,.035,lx,.205,lz,wood,group);group.userData={table,seat};chairs.push(group)}
+function makeChair(x,z,angle,table,seat){const group=new THREE.Group();group.position.set(x,0,z);group.rotation.y=angle;scene.add(group);cube(.37,.07,.36,0,.43,0,chairMat,group);cube(.37,.37,.055,0,.66,.16,chairMat,group);for(const lx of [-.135,.135])for(const lz of [-.12,.12])cube(.035,.41,.035,lx,.205,lz,wood,group);group.userData={table,seat,homeX:x,homeZ:z};chairs.push(group)}
 for(const t of tables){const group=new THREE.Group();scene.add(group);const top=cube(t.w,.12,t.d,t.x,.76,t.z,ivory,group);for(const dx of [-t.w/2+.17,t.w/2-.17])for(const dz of [-t.d/2+.16,t.d/2-.16])cube(.055,.7,.055,t.x+dx,.35,t.z+dz,wood,group);tableMeshes.set(t.id,top);let seat=0;for(const c of GardenLayout.chairs.filter(c=>c.table===t.id)){makeChair(c.x,c.z,c.angle,c.table,c.seat);seat++}
 const b=document.createElement('button');b.className='table-label';b.dataset.table=t.id;b.textContent=t.id;b.setAttribute('aria-label',`Ver mesa ${t.id}, ${seat} lugares`);b.onclick=()=>{const g=guests.find(g=>g.table===t.id);choose({...g,seat:null,name:`Mesa ${t.id} · ${seat} lugares`})};$('#table-labels').append(b)}
 scene.userData.chairCount=chairs.length;
@@ -109,7 +109,9 @@ const elapsed=performance.now()-routeStart,progress=reduced?1:Math.min(1,elapsed
 const total=routeGroup.children.reduce((n,m)=>n+m.userData.length,0);let remaining=total*smooth;
 for(const mesh of routeGroup.children){const {start,end,length}=mesh.userData;const fraction=Math.max(0,Math.min(1,remaining/length));mesh.visible=fraction>0;mesh.scale.y=Math.max(.0001,fraction);mesh.position.copy(start).lerp(end,fraction/2);remaining-=length}
 const activeChair=selected?.seat?chairs.find(c=>c.userData.table===selected.table&&c.userData.seat===selected.seat):null;
-for(const chair of chairs){const active=chair===activeChair;chair.children[0].material=active?seatHighlight:chairMat;chair.children[1].material=active?seatHighlight:chairMat}
+// Slide along the chair's local back direction, preserving its assigned home position.
+const chairEase=reduced?1:1-Math.exp(-dt*10);
+for(const chair of chairs){const active=chair===activeChair;const pullback=active?.28:0;const {homeX,homeZ}=chair.userData;const targetX=homeX+Math.sin(chair.rotation.y)*pullback,targetZ=homeZ+Math.cos(chair.rotation.y)*pullback;chair.position.x+=(targetX-chair.position.x)*chairEase;chair.position.z+=(targetZ-chair.position.z)*chairEase;chair.children[0].material=active?seatHighlight:chairMat;chair.children[1].material=active?seatHighlight:chairMat}
 seatPin.hidden=!activeChair||typing;seatRing.visible=!!activeChair&&!typing;
 if(activeChair){const {x,z}=activeChair.position;const p=screen(x,1.08,z);seatPin.style.left=p[0]+'px';seatPin.style.top=p[1]+'px';seatPin.textContent='Tu lugar · '+selected.seat;seatRing.position.set(x,.035,z);const pulse=reduced?1:1+.08*Math.sin(Math.min(elapsed/1000,2)*Math.PI*2);seatRing.scale.setScalar(elapsed<2000?pulse:1)}
 const labelRects=[];const panel=$('.directory').getBoundingClientRect();
